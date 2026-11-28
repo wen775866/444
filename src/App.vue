@@ -1298,19 +1298,19 @@ const currentSceneDisplayName = computed(() => {
   if (activeGameType.value === 'mahjong') {
     switch (activeMahjongScene.value || activeSceneMode.value) {
       case 'hongzhong-6':
-        return '红中6码场';
+        return '红中场六个码';
       case 'hongzhong-10':
-        return '红中10码场';
+        return '红中场十个码';
       case 'standard-10':
-        return '经典国标10番场';
+        return '普通场十个码';
       case 'standard-6':
-        return '经典国标6番场';
+        return '普通场六个码';
       case 'mahjong-10-20':
         return '雀神阁 · 10/20分场';
       case 'mahjong-20-40':
         return '天和居 · 20/40分场';
       default:
-        return '红中麻将';
+        return '红中场六个码';
     }
   }
   if (activeGameType.value === 'yansan') {
@@ -1798,12 +1798,12 @@ function enterGame(gt: GameType) {
 
 function getSceneDisplayName(gt: GameType, sceneMode: string): string {
   if (gt === 'mahjong') {
-    if (sceneMode === 'hongzhong-6') return '红中6码场';
-    if (sceneMode === 'hongzhong-10') return '红中10码场';
-    if (sceneMode === 'standard-10') return '经典国标10番场';
+    if (sceneMode === 'hongzhong-6') return '红中场六个码';
+    if (sceneMode === 'hongzhong-10') return '红中场十个码';
+    if (sceneMode === 'standard-10') return '普通场十个码';
     if (sceneMode === 'mahjong-10-20') return '雀神阁 · 10/20分场';
     if (sceneMode === 'mahjong-20-40') return '天和居 · 20/40分场';
-    return '经典国标6番场';
+    return '普通场六个码';
   }
   if (gt === 'shisanshui') {
     if (sceneMode === 'eight-realtime') return '八人实时场';

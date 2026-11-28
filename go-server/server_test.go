@@ -874,8 +874,8 @@ func TestRoomCapacityAndMidGameJoinProtection(t *testing.T) {
 	stats := hub.getSceneWaitingStats()
 
 	stMJ := stats["standard-6"]
-	if stMJ == nil || !stMJ.IsInGame || stMJ.IsJoinable || stMJ.WaitingCount != 0 {
-		t.Fatalf("expected standard-6 stats to show in-game and not joinable, got %+v", stMJ)
+	if stMJ == nil || stMJ.IsInGame || !stMJ.IsJoinable || stMJ.WaitingCount != 0 || stMJ.TotalInScene != 0 || stMJ.PlayingCount != 4 {
+		t.Fatalf("expected full playing standard-6 room to be hidden from waiting queue (0/4 joinable), got %+v", stMJ)
 	}
 
 	r8 := &SceneWaitingRoom{

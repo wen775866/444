@@ -427,25 +427,22 @@
                   : 'bg-[#FFFDF8] hover:bg-[#EFE5D3]/50 border-[#D8C7B0] hover:border-[#C2AC92] shadow-2xs'
               ]"
             >
-              <!-- Card Top: Name + Occupancy -->
-              <div class="flex items-start justify-between gap-1.5">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  <span class="text-base shrink-0">{{ s.icon }}</span>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1">
-                      <span class="font-black text-xs text-[#2A1E14] font-serif-title truncate">
-                        {{ s.name }}
-                      </span>
-                      <span
-                        v-if="props.activeSceneMode === s.mode"
-                        class="px-1 py-0.2 rounded-full bg-amber-600 text-amber-100 text-[9px] font-mono font-bold shrink-0"
-                      >
-                        在座
-                      </span>
-                    </div>
-                    <div class="text-[9px] text-[#8C755E] font-serif truncate mt-0.5">
-                      {{ s.desc }}
-                    </div>
+              <!-- Card Top: Full Scene Name + Occupancy -->
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center flex-wrap gap-1">
+                    <span class="font-black text-[11px] sm:text-xs text-[#2A1E14] font-serif-title leading-snug break-words">
+                      {{ s.name }}
+                    </span>
+                    <span
+                      v-if="props.activeSceneMode === s.mode"
+                      class="px-1 py-0.2 rounded-full bg-amber-600 text-amber-100 text-[9px] font-mono font-bold shrink-0"
+                    >
+                      在座
+                    </span>
+                  </div>
+                  <div class="text-[9px] text-[#8C755E] font-serif mt-0.5 leading-tight">
+                    {{ s.desc }}
                   </div>
                 </div>
 
@@ -907,22 +904,22 @@ const activeSceneDisplayName = computed(() => {
     return '未加入任何游戏';
   }
   if (props.activeGameType === 'mahjong') {
-    if (props.activeSceneMode === 'hongzhong-6') return '红中麻将 · 六码场';
-    if (props.activeSceneMode === 'hongzhong-10') return '红中麻将 · 十码场';
-    if (props.activeSceneMode === 'standard-10') return '普通麻将 · 十码场';
-    return '普通麻将 · 六码场';
+    if (props.activeSceneMode === 'hongzhong-6') return '红中场六个码';
+    if (props.activeSceneMode === 'hongzhong-10') return '红中场十个码';
+    if (props.activeSceneMode === 'standard-10') return '普通场十个码';
+    return '普通场六个码';
   }
   if (props.activeGameType === 'shisanshui') {
-    if (props.activeSceneMode === 'eight-realtime') return '十三水 · 八人实时';
-    if (props.activeSceneMode === 'eight-booking') return '十三水 · 八人预约';
-    if (props.activeSceneMode === 'four-booking') return '十三水 · 四人预约';
-    return '十三水 · 四人实时';
+    if (props.activeSceneMode === 'eight-realtime') return '十三水 · 八人实时场';
+    if (props.activeSceneMode === 'eight-booking') return '十三水 · 八人预约场';
+    if (props.activeSceneMode === 'four-booking') return '十三水 · 四人预约场';
+    return '十三水 · 四人实时场';
   }
   if (props.activeGameType === 'yansan') {
-    if (props.activeSceneMode === 'yansan-50-100') return '经典烟三 · 50--100分场';
-    if (props.activeSceneMode === 'yansan-20-40') return '经典烟三 · 20--40分场';
-    if (props.activeSceneMode === 'yansan-10-20') return '经典烟三 · 10--20分场';
-    return '经典烟三 · 5--10分场';
+    if (props.activeSceneMode === 'yansan-50-100') return '烟三 · 50-100分场';
+    if (props.activeSceneMode === 'yansan-20-40') return '烟三 · 20-40分场';
+    if (props.activeSceneMode === 'yansan-10-20') return '烟三 · 10-20分场';
+    return '烟三 · 5-10分场';
   }
   return props.activeSceneName || '未加入任何游戏';
 });
@@ -983,7 +980,6 @@ const filteredMessages = computed(() => {
 interface SceneOverviewItem {
   gameType: string;
   gameName: string;
-  icon: string;
   mode: string;
   name: string;
   max: number;
@@ -992,54 +988,68 @@ interface SceneOverviewItem {
 
 const ALL_SCENE_DEFINITIONS: SceneOverviewItem[] = [
   // 经典烟三 (四种分场)
-  { gameType: 'yansan', gameName: '经典烟三', icon: '🔥', mode: 'yansan-5-10', name: '烟三 · 5--10分场', max: 4, desc: '准入100分 · 防关博弈' },
-  { gameType: 'yansan', gameName: '经典烟三', icon: '🔥', mode: 'yansan-10-20', name: '烟三 · 10--20分场', max: 4, desc: '准入200分 · 进阶切磋' },
-  { gameType: 'yansan', gameName: '经典烟三', icon: '🔥', mode: 'yansan-20-40', name: '烟三 · 20--40分场', max: 4, desc: '准入500分 · 至尊对决' },
-  { gameType: 'yansan', gameName: '经典烟三', icon: '👑', mode: 'yansan-50-100', name: '烟三 · 50--100分场', max: 4, desc: '准入1000分 · 云巅豪局' },
+  { gameType: 'yansan', gameName: '经典烟三', mode: 'yansan-5-10', name: '烟三 · 5-10分场', max: 4, desc: '准入100分 · 防关博弈' },
+  { gameType: 'yansan', gameName: '经典烟三', mode: 'yansan-10-20', name: '烟三 · 10-20分场', max: 4, desc: '准入200分 · 进阶切磋' },
+  { gameType: 'yansan', gameName: '经典烟三', mode: 'yansan-20-40', name: '烟三 · 20-40分场', max: 4, desc: '准入500分 · 至尊对决' },
+  { gameType: 'yansan', gameName: '经典烟三', mode: 'yansan-50-100', name: '烟三 · 50-100分场', max: 4, desc: '准入1000分 · 云巅豪局' },
 
   // 水镜十三水 (四种分场)
-  { gameType: 'shisanshui', gameName: '水镜十三水', icon: '💎', mode: 'four-realtime', name: '十三水 · 四人实时', max: 4, desc: '准入100分 · 经典实时' },
-  { gameType: 'shisanshui', gameName: '水镜十三水', icon: '💎', mode: 'eight-realtime', name: '十三水 · 八人争霸', max: 8, desc: '准入500分 · 八门混战' },
-  { gameType: 'shisanshui', gameName: '水镜十三水', icon: '🚄', mode: 'four-booking', name: '十三水 · 四人预约', max: 4, desc: '准入100分 · 10桌预发' },
-  { gameType: 'shisanshui', gameName: '水镜十三水', icon: '🚄', mode: 'eight-booking', name: '十三水 · 八人预约', max: 8, desc: '准入500分 · 双副牌' },
+  { gameType: 'shisanshui', gameName: '水镜十三水', mode: 'four-realtime', name: '十三水 · 四人实时场', max: 4, desc: '准入100分 · 经典实时' },
+  { gameType: 'shisanshui', gameName: '水镜十三水', mode: 'eight-realtime', name: '十三水 · 八人实时场', max: 8, desc: '准入500分 · 八门混战' },
+  { gameType: 'shisanshui', gameName: '水镜十三水', mode: 'four-booking', name: '十三水 · 四人预约场', max: 4, desc: '准入100分 · 10桌预发' },
+  { gameType: 'shisanshui', gameName: '水镜十三水', mode: 'eight-booking', name: '十三水 · 八人预约场', max: 8, desc: '准入500分 · 双副牌' },
 
   // 国标经典麻将 (四种分场)
-  { gameType: 'mahjong', gameName: '国标麻将', icon: '🀄', mode: 'hongzhong-6', name: '红中麻将 · 六码场', max: 4, desc: '准入100分 · 红中赖子' },
-  { gameType: 'mahjong', gameName: '国标麻将', icon: '🀄', mode: 'hongzhong-10', name: '红中麻将 · 十码场', max: 4, desc: '准入200分 · 十码翻倍' },
-  { gameType: 'mahjong', gameName: '国标麻将', icon: '🀄', mode: 'standard-6', name: '经典国标 · 六码场', max: 4, desc: '准入100分 · 碰杠听胡' },
-  { gameType: 'mahjong', gameName: '国标麻将', icon: '🀄', mode: 'standard-10', name: '经典国标 · 十码场', max: 4, desc: '准入100分 · 十码刺激' },
+  { gameType: 'mahjong', gameName: '国标麻将', mode: 'hongzhong-6', name: '红中场六个码', max: 4, desc: '准入100分 · 红中赖子' },
+  { gameType: 'mahjong', gameName: '国标麻将', mode: 'hongzhong-10', name: '红中场十个码', max: 4, desc: '准入200分 · 十码翻倍' },
+  { gameType: 'mahjong', gameName: '国标麻将', mode: 'standard-6', name: '普通场六个码', max: 4, desc: '准入100分 · 碰杠听胡' },
+  { gameType: 'mahjong', gameName: '国标麻将', mode: 'standard-10', name: '普通场十个码', max: 4, desc: '准入100分 · 十码刺激' },
 ];
 
 const allSceneListWithStats = computed(() => {
   const onlineList = props.onlinePlayers || [];
   const statsMap = props.sceneWaitingStats || {};
+  const hasServerStatsMap = Object.keys(statsMap).length > 0;
 
   return ALL_SCENE_DEFINITIONS.map((s) => {
     const st = statsMap[s.mode];
     const isEightSSS = s.gameType === 'shisanshui' && s.mode.includes('eight');
     const isBooking = s.mode.includes('booking');
     const isSelfInScene = Boolean(hasJoinedScene.value && props.activeSceneMode === s.mode);
-    let rawCount = st && typeof st.totalInScene === 'number' ? st.totalInScene : (props.sceneCounts[s.mode] || 0);
+    let rawCount = st
+      ? (typeof st.waitingCount === 'number' ? st.waitingCount : (typeof st.totalInScene === 'number' ? st.totalInScene : 0))
+      : (hasServerStatsMap ? 0 : (props.sceneCounts[s.mode] || 0));
     if (isSelfInScene && currentPlayers.value.length > rawCount) {
       rawCount = currentPlayers.value.length;
     }
-    const count = Math.min(s.max, Math.max(0, rawCount));
-    const isInGame = Boolean(st?.isInGame);
-    const isJoinable = isBooking
-      ? true
-      : st
-        ? Boolean(st.isJoinable) && (isEightSSS ? count < s.max : !isInGame && count < s.max)
-        : count < s.max;
 
-    let playersInThisScene = onlineList.filter((p: any) => p.sceneMode === s.mode && p.isOnline !== false);
-    let scenePlayers: any[] = [];
-    if (st && Array.isArray(st.waitingPlayers) && st.waitingPlayers.length > 0) {
-      scenePlayers = st.waitingPlayers;
-    } else {
-      scenePlayers = playersInThisScene;
+    let isInGame = Boolean(st?.isInGame);
+    // 非预约场一旦某桌满员且开局，隐藏该已开局房间，新进玩家直接看到 0/max 并可开启新房间
+    const shouldHideStartedFullRoom = !isBooking && !isSelfInScene && ((isInGame && !isEightSSS) || rawCount >= s.max);
+    if (shouldHideStartedFullRoom) {
+      rawCount = 0;
+      isInGame = false;
     }
 
-    if (props.activeSceneMode === s.mode) {
+    const count = Math.min(s.max, Math.max(0, rawCount));
+    const isJoinable = isBooking
+      ? true
+      : shouldHideStartedFullRoom
+        ? true
+        : st
+          ? (st.isJoinable !== false && count < s.max && (!isInGame || isEightSSS))
+          : count < s.max;
+
+    let scenePlayers: any[] = [];
+    if (!shouldHideStartedFullRoom) {
+      if (st) {
+        scenePlayers = Array.isArray(st.waitingPlayers) ? st.waitingPlayers : [];
+      } else if (!hasServerStatsMap) {
+        scenePlayers = onlineList.filter((p: any) => p.sceneMode === s.mode && p.isOnline !== false);
+      }
+    }
+
+    if (isSelfInScene) {
       if (currentPlayers.value.length > 0) {
         scenePlayers = currentPlayers.value;
       } else if (props.waitingPlayers && props.waitingPlayers.length > 0) {
@@ -1117,19 +1127,22 @@ function getActionIcon(action?: string | null): string {
 function getPlayerSceneTag(gt?: string, mode?: string): string {
   if (!mode) return '大堂观局品茗';
   if (gt === 'mahjong' || mode.includes('hongzhong') || mode.includes('standard')) {
-    if (mode.includes('hongzhong-6')) return '麻将·红中6码';
-    if (mode.includes('hongzhong-10')) return '麻将·红中10码';
-    return '麻将·普通场';
+    if (mode.includes('hongzhong-6')) return '红中场六个码';
+    if (mode.includes('hongzhong-10')) return '红中场十个码';
+    if (mode.includes('standard-10')) return '普通场十个码';
+    return '普通场六个码';
   }
   if (gt === 'shisanshui' || mode.includes('four') || mode.includes('eight')) {
-    if (mode.includes('eight')) return '十三水·八人场';
-    return '十三水·四人场';
+    if (mode.includes('eight-booking')) return '十三水 · 八人预约场';
+    if (mode.includes('eight')) return '十三水 · 八人实时场';
+    if (mode.includes('four-booking')) return '十三水 · 四人预约场';
+    return '十三水 · 四人实时场';
   }
   if (gt === 'yansan' || mode.includes('yansan')) {
-    if (mode.includes('50-100')) return '烟三·50-100分';
-    if (mode.includes('20-40')) return '烟三·20-40分';
-    if (mode.includes('10-20')) return '烟三·10-20分';
-    return '烟三·5-10分';
+    if (mode.includes('50-100')) return '烟三 · 50-100分场';
+    if (mode.includes('20-40')) return '烟三 · 20-40分场';
+    if (mode.includes('10-20')) return '烟三 · 10-20分场';
+    return '烟三 · 5-10分场';
   }
   return '在线组局';
 }
